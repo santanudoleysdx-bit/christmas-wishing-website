@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#163832">
+  <title>A Little Christmas Magic ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- The supplied snowy photos crossfade and slowly move behind the page. -->
+  <div class="photo-backdrop" aria-hidden="true">
+    <div class="photo-shot photo-one"></div>
+    <div class="photo-shot photo-two"></div>
+    <div class="photo-shade"></div>
+  </div>
+
+  <!-- The user's supplied Santa-and-reindeer video flies across the winter sky. -->
+  <video class="santa-video" id="santaVideo" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+    <source src="santa-sleigh.mp4" type="video/mp4">
+  </video>
+
+  <div class="ambient-snow" id="ambientSnow" aria-hidden="true"></div>
+  <div class="tap-crystals" id="tapCrystals" aria-hidden="true"></div>
+  <div class="fairy-string" aria-hidden="true"></div>
+  <div class="warm-lights" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+
+  <audio id="christmasAudio" src="jingle-bells.mp3" preload="auto" loop></audio>
+  <audio id="playlistAudio" preload="none"></audio>
+  <!-- Welcome gateway: the visitor's tap unlocks music in browsers that block autoplay. -->
+  <section class="christmas-gateway" id="christmasGateway" aria-label="Enter the Christmas experience">
+    <div class="gateway-snow" aria-hidden="true">✧　❄　✦　❅　✧　❄　✦</div>
+    <div class="gateway-card">
+      <div class="gateway-ornament">✦</div>
+      <p class="gateway-kicker">A WINTER WONDERLAND AWAITS</p>
+      <h2>Step into<br><em>Christmas Magic</em></h2>
+      <p class="gateway-copy">A little snowfall, a little starlight,<br>and a song to warm your heart.</p>
+      <button class="gateway-enter" id="enterChristmas" type="button">
+        <span>✧</span> ENTER CHRISTMAS <span>✧</span>
+      </button>
+      <p class="gateway-footnote">♫ Jingle Bells will begin when you enter</p>
+    </div>
+    <div class="gateway-bottom">MERRY CHRISTMAS <span>♥</span></div>
+  </section>
+
+
+  <header class="topbar">
+    <div class="nav-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <a class="brand" href="#top">✧ <span>Christmas Wishes</span></a>
+    <div class="topbar-right">
+      <span class="year">CHRISTMAS · DEC 25</span>
+      <button id="musicButton" class="music-pill" type="button" aria-pressed="false">♫ Play Christmas music</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="eyebrow"><span></span> A LITTLE MAGIC FOR THE MOST WONDERFUL TIME <span></span></div>
+      <h1>Merry <em>Christmas</em></h1>
+      <p class="intro">May your nights glow with wonder, your days sparkle with joy,<br class="desktop-break"> and your heart feel the warmth of the season.</p>
+
+      <div class="countdown-wrap" aria-label="Countdown to Christmas">
+        <div class="countdown-label">THE MAGIC BEGINS IN</div>
+        <div class="countdown" id="christmasCountdown">
+          <div><strong id="countDays">--</strong><span>DAYS</span></div>
+          <b>:</b>
+          <div><strong id="countHours">--</strong><span>HOURS</span></div>
+          <b>:</b>
+          <div><strong id="countMinutes">--</strong><span>MINUTES</span></div>
+          <b>:</b>
+          <div><strong id="countSeconds">--</strong><span>SECONDS</span></div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a class="gold-button" href="#letter">Send a Christmas wish <span>✉</span></a>
+        <button class="glass-button" id="wishButton" type="button">Surprise me with a wish ✨</button>
+      </div>
+
+      <div class="wish-card" id="wishCard">
+        <div class="card-topline"><span>✦</span> A CHRISTMAS WISH FOR YOU <span>✦</span></div>
+        <p class="wish" id="wishText">May the magic of Christmas bring you beautiful memories, gentle moments, and a thousand reasons to smile. May love and light find you wherever you go.</p>
+        <div class="card-divider"><span>❄</span></div>
+        <p class="signature">With warmth & love <span>♡</span></p>
+      </div>
+      <p class="tap-note">TAP ANYWHERE — watch sparkling ice crystals shower down ❄</p>
+    </section>
+
+    <section class="gift-section" id="gifts">
+      <div class="section-heading">
+        <span class="eyebrow-small">A SURPRISE FROM THE NORTH POLE</span>
+        <h2>Santa’s <em>little gift corner</em></h2>
+        <p>Choose a present and unwrap a little Christmas message.</p>
+      </div>
+      <div class="gift-grid">
+        <button class="gift-card" type="button" data-message="May your days be wrapped in happiness, your home in warmth, and your heart in love.">
+          <span class="gift-icon">🎁</span><strong>A little joy</strong><small>Tap to unwrap</small>
+        </button>
+        <button class="gift-card" type="button" data-message="May the new year bring brave beginnings, exciting adventures, and wonderful discoveries.">
+          <span class="gift-icon">🎀</span><strong>New adventures</strong><small>Tap to unwrap</small>
+        </button>
+        <button class="gift-card" type="button" data-message="Here are a thousand little reasons to smile, today and throughout the year ahead.">
+          <span class="gift-icon">⭐</span><strong>Endless smiles</strong><small>Tap to unwrap</small>
+        </button>
+      </div>
+      <div class="gift-reveal" id="giftReveal" aria-live="polite">Your surprise is waiting under the wrapping paper. ✨</div>
+    </section>
+
+    <section class="music-section" id="music">
+      <div class="section-heading">
+        <span class="eyebrow-small">YOUR CHRISTMAS SOUNDTRACK</span>
+        <h2>Holiday <em>jukebox</em></h2>
+        <p>Choose a song and let the Christmas feeling play.</p>
+      </div>
+      <div class="music-player">
+        <div class="music-now">♫ <span id="trackName">Jingle Bells</span></div>
+        <div class="music-controls">
+          <button class="glass-button" id="prevTrack" type="button" aria-label="Previous song">⏮</button>
+          <button class="gold-button" id="playTrack" type="button">▶ Play</button>
+          <button class="glass-button" id="nextTrack" type="button" aria-label="Next song">⏭</button>
+        </div>
+        <div class="track-list" id="trackList">
+          <button type="button" data-track="0">🔔 Jingle Bells</button>
+          <button type="button" data-track="1">☃️ Snowman – Sia</button>
+          <button type="button" data-track="2">🎄 Caramelldansen Christmas Remix</button>
+          <button type="button" data-track="3">❤️ Last Christmas – Wham!</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="game-section" id="game">
+      <div class="section-heading">
+        <span class="eyebrow-small">A LITTLE NORTH POLE CHALLENGE</span>
+        <h2>Catch Santa’s <em>gifts!</em></h2>
+        <p>Tap the falling presents before they reach the bottom. Catch as many as you can in 30 seconds.</p>
+      </div>
+      <div class="game-panel">
+        <div class="game-stats"><span>🎁 Score: <strong id="gameScore">0</strong></span><span>⏱ <strong id="gameTime">30</strong>s</span><span>🏆 Best: <strong id="gameBest">0</strong></span></div>
+        <div class="game-field" id="gameField"><div class="game-instructions" id="gameInstructions">Ready to help Santa deliver presents?</div></div>
+        <button class="gold-button" id="startGame" type="button">🎮 Start game</button>
+      </div>
+    </section>
+
+    <section class="templates-section" id="templates">
+      <div class="section-heading">
+        <span class="eyebrow-small">WORDS FROM THE HEART</span>
+        <h2>Christmas <em>card templates</em></h2>
+        <p>Pick a design, then personalize the message in your letter.</p>
+      </div>
+      <div class="template-grid">
+        <button class="template-card" data-template="Wishing you a magical Christmas filled with love, laughter, cozy moments and beautiful memories. May the New Year bring you endless happiness!">
+          <span class="template-art red">🎄<small>MERRY & BRIGHT</small></span><strong>Classic Christmas</strong><small>Warm and timeless</small><span class="template-use">Use this message ↗</span>
+        </button>
+        <button class="template-card" data-template="Sending you a little winter magic, a warm hug and a thousand reasons to smile. May your Christmas sparkle as brightly as you do.">
+          <span class="template-art green">❄️<small>WINTER MAGIC</small></span><strong>Winter Wishes</strong><small>Soft and heartfelt</small><span class="template-use">Use this message ↗</span>
+        </button>
+        <button class="template-card" data-template="Merry Christmas! Thank you for being part of my year. I hope your holidays are full of peace, fun, surprises and everything that makes you happy.">
+          <span class="template-art gold">✨<small>JOY TO YOU</small></span><strong>Golden Greetings</strong><small>Bright and cheerful</small><span class="template-use">Use this message ↗</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="letter-section" id="letter">
+      <div class="letter-heading-icon">✉</div>
+      <div class="section-heading">
+        <span class="eyebrow-small">A NOTE THAT TRAVELS WITH CHRISTMAS MAGIC</span>
+        <h2>Send your <em>Christmas wish</em></h2>
+        <p>Write a little note and send it to the Christmas inbox.</p>
+      </div>
+      <form class="letter-box" id="wishForm">
+        <label for="letterName">Your name</label>
+        <input id="letterName" name="name" type="text" maxlength="60" placeholder="Who is this wish from?" required>
+        <label for="letterMessage">Your Christmas wish</label>
+        <textarea id="letterMessage" name="message" maxlength="1200" placeholder="Wishing you a Christmas filled with…" required></textarea>
+        <div class="letter-actions">
+          <button class="gold-button send-button" type="submit">Send my wish by Gmail <span>↗</span></button>
+          <button class="glass-button" id="clearLetter" type="button">Clear letter</button>
+        </div>
+        <p class="send-status" id="sendStatus" role="status">Your wish will be addressed to christmas20264all@gmail.com. Gmail opens a ready-to-send draft.</p>
+        <a class="mail-fallback" href="mailto:christmas20264all@gmail.com">Or open your email app instead</a>
+      </form>
+    </section>
+  </main>
+
+  <footer>MADE WITH <span>♥</span> AND A LITTLE CHRISTMAS MAGIC</footer>
+  <div class="toast" id="toast" role="status">✨ A little Christmas sparkle for you!</div>
+  <script src="script.js"></script>
+</body>
+</html>

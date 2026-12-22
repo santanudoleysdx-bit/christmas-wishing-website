@@ -1,0 +1,253 @@
+*{box-sizing:border-box}
+:root{--cream:#fff8ec;--gold:#f0cf8a;--ink:#132b35;--red:#b94742}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--cream);background:#071629;font-family:"DM Sans",sans-serif;overflow-x:hidden;position:relative}
+button,a,input,textarea{font:inherit}
+.photo-backdrop{position:fixed;inset:0;z-index:-5;overflow:hidden;background:#071629}
+.photo-shot{position:absolute;inset:-3%;background-position:center center;background-size:cover;background-repeat:no-repeat;will-change:opacity,transform}
+.photo-one{background-image:url("christmas-village-lights.webp");animation:photoFirst 26s ease-in-out infinite}
+.photo-two{background-image:url("snowy-christmas-house.webp");animation:photoSecond 26s ease-in-out infinite}
+.photo-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,15,31,.38),rgba(6,19,34,.42) 38%,rgba(5,18,25,.78) 100%),linear-gradient(90deg,rgba(3,15,30,.2),transparent 48%,rgba(3,15,30,.18))}
+@keyframes photoFirst{0%,42%{opacity:1;transform:scale(1.03) translate3d(0,0,0)}50%,92%{opacity:0;transform:scale(1.12) translate3d(-1.2%,1%,0)}100%{opacity:1;transform:scale(1.03)}}
+@keyframes photoSecond{0%,42%{opacity:0;transform:scale(1.12) translate3d(1%,0,0)}50%,92%{opacity:1;transform:scale(1.03) translate3d(0,0,0)}100%{opacity:0;transform:scale(1.12)}}
+.santa-video{position:fixed;z-index:1;top:6.5%;left:0;width:min(780px,83vw);height:auto;max-height:45vh;object-fit:contain;pointer-events:none;mix-blend-mode:screen;opacity:.93;filter:drop-shadow(0 5px 18px #07162966);animation:santaFly 19s linear infinite;will-change:transform}
+@keyframes santaFly{0%{transform:translate3d(-104%,0,0) scale(.82)}8%{transform:translate3d(-75%,0,0) scale(.86)}48%{transform:translate3d(48vw,-12px,0) scale(1)}92%{transform:translate3d(110vw,8px,0) scale(.9)}100%{transform:translate3d(125vw,0,0) scale(.86)}}
+.ambient-snow,.tap-crystals{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.ambient-snow{z-index:2}
+.snowflake{position:absolute;top:-30px;left:var(--x);color:#f4fbff;font-size:var(--size);opacity:var(--alpha);text-shadow:0 0 7px #fff,0 0 18px #b8e4ff;animation:snowDown var(--time) linear var(--delay) infinite;will-change:transform}
+@keyframes snowDown{0%{transform:translate3d(0,-5vh,0) rotate(0deg);opacity:0}8%{opacity:var(--alpha)}55%{transform:translate3d(var(--drift),55vh,0) rotate(180deg)}100%{transform:translate3d(calc(var(--drift)*1.5),110vh,0) rotate(360deg);opacity:0}}
+.tap-crystals{z-index:10}
+.tap-crystal{position:fixed;left:var(--x);top:var(--y);font-size:var(--size);color:#f4fcff;line-height:1;text-shadow:0 0 7px white,0 0 15px #9bd9ff,0 0 25px #77caff;animation:crystalBurst var(--duration) cubic-bezier(.2,.55,.3,1) forwards;will-change:transform,opacity}
+@keyframes crystalBurst{0%{opacity:0;transform:translate3d(0,0,0) scale(.25) rotate(0)}12%{opacity:1;transform:translate3d(calc(var(--dx)*.12),-18px,0) scale(1.1) rotate(35deg)}100%{opacity:0;transform:translate3d(var(--dx),var(--dy),0) scale(.65) rotate(var(--spin))}}
+.warm-lights{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.warm-lights i{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffe3a0;box-shadow:0 0 10px 3px #ffd58b,0 0 26px 7px #f9b85a77;animation:bokeh 2.5s ease-in-out infinite alternate}
+.warm-lights i:nth-child(1){left:12%;top:30%}.warm-lights i:nth-child(2){left:81%;top:23%;animation-delay:-1s}.warm-lights i:nth-child(3){left:91%;top:57%;animation-delay:-.5s}.warm-lights i:nth-child(4){left:17%;top:75%;animation-delay:-1.6s}.warm-lights i:nth-child(5){left:68%;top:82%;animation-delay:-.8s}.warm-lights i:nth-child(6){left:42%;top:18%;animation-delay:-1.9s}.warm-lights i:nth-child(7){left:55%;top:64%;animation-delay:-.3s}.warm-lights i:nth-child(8){left:29%;top:51%;animation-delay:-1.3s}
+@keyframes bokeh{from{opacity:.25;transform:scale(.65)}to{opacity:1;transform:scale(1.35)}}
+.topbar{position:relative;z-index:5;min-height:72px;padding:0 6.5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff24;background:linear-gradient(180deg,#06142660,transparent)}
+.brand{font:600 19px "Playfair Display",serif;color:var(--gold);text-decoration:none}.brand span{color:#fff8ec;font-size:15px;margin-left:6px}
+.topbar-right{display:flex;align-items:center;gap:18px}.year{font-size:9px;letter-spacing:2px;color:#e4e6e2}
+.music-pill{background:#071c2c99;color:#fff4dc;border:1px solid #f0cf8a99;border-radius:30px;padding:10px 15px;font-size:10px;letter-spacing:.3px;cursor:pointer;backdrop-filter:blur(10px)}.music-pill:hover{background:#f0cf8a;color:#1b2c2a}
+main{position:relative;z-index:4}
+.hero{width:min(820px,92%);margin:0 auto;text-align:center;padding:105px 0 68px;min-height:calc(100vh - 72px)}
+.eyebrow{font-size:9px;letter-spacing:2.6px;color:var(--gold);display:flex;align-items:center;justify-content:center;gap:12px;text-shadow:0 2px 8px #071629}.eyebrow span{width:25px;height:1px;background:#f0cf8aaa}
+h1{font:600 clamp(58px,10vw,104px)/1.04 "Playfair Display",serif;letter-spacing:-3px;margin:23px 0 18px;text-shadow:0 4px 28px #071629a8}h1 em{color:var(--gold);font-weight:500}
+.intro{font-size:14px;line-height:1.9;color:#fff9ed;text-shadow:0 2px 10px #071629}
+.hero-actions{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:27px 0 23px}
+.gold-button,.glass-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;border-radius:3px;padding:14px 20px;font-size:11px;font-weight:700;letter-spacing:.25px;cursor:pointer;transition:transform .2s,background .2s}
+.gold-button{border:1px solid var(--gold);background:linear-gradient(135deg,#f6dfa9,#d6ae67);color:#1d302c;box-shadow:0 8px 25px #0003}.gold-button:hover{transform:translateY(-2px);background:#ffe9b8}
+.glass-button{border:1px solid #ffffff80;background:#10283b75;color:#fff9ed;backdrop-filter:blur(8px)}.glass-button:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.wish-card{position:relative;width:min(550px,96%);margin:0 auto;padding:27px 38px 25px;background:linear-gradient(135deg,#fffaf0f5,#f2e7d5f2);color:#244035;border:1px solid #ead6ab;box-shadow:0 19px 55px #0005}
+.wish-card:before{content:"";position:absolute;inset:7px;border:1px solid #c9b58c;pointer-events:none}
+.card-topline{font-size:9px;letter-spacing:2px;color:#9d7f4c}.card-topline span{padding:0 7px;color:#c19a58}
+.wish{font:16px/1.85 "Playfair Display",serif;max-width:455px;margin:16px auto}
+.card-divider{display:flex;justify-content:center;align-items:center;gap:12px;color:#b68d4e}.card-divider:before,.card-divider:after{content:"";height:1px;width:52px;background:#cdbb98}
+.signature{font:italic 14px "Playfair Display",serif;margin:10px 0 0}.signature span{color:#b94742}
+.tap-note{font-size:10px;letter-spacing:.35px;color:#fff8e2;margin:19px 0 0;text-shadow:0 2px 8px #071629}
+.gift-section,.letter-section{width:min(780px,92%);margin:0 auto 95px;text-align:center;position:relative}
+.section-heading{margin-bottom:25px;text-shadow:0 2px 12px #071629}
+.eyebrow-small{font-size:9px;letter-spacing:2.5px;color:var(--gold)}
+.section-heading h2{font:600 clamp(34px,6vw,53px)/1.12 "Playfair Display",serif;margin:10px 0;color:#fff8ec}.section-heading h2 em{color:var(--gold);font-weight:500}
+.section-heading p{font-size:12px;color:#f3eee4;line-height:1.7}
+.gift-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.gift-card{border:1px solid #e5c78299;background:linear-gradient(145deg,#0b2a35dc,#071c2bdc);color:#fff8ec;padding:22px 12px 19px;min-height:150px;cursor:pointer;backdrop-filter:blur(8px);transition:.22s}
+.gift-card:hover{transform:translateY(-5px);border-color:#ffe8aa;box-shadow:0 12px 30px #0005}
+.gift-icon{display:block;font-size:36px;margin-bottom:11px}.gift-card strong{display:block;font:600 16px "Playfair Display",serif}.gift-card small{display:block;color:#e3d8c2;font-size:9px;margin-top:9px;letter-spacing:.7px}
+.gift-reveal{min-height:56px;margin:16px auto 0;padding:17px 20px;border:1px dashed #efd28b99;color:#fff2d1;font:italic 15px/1.6 "Playfair Display",serif;background:#071b2a9c;backdrop-filter:blur(6px)}
+.letter-section{margin-top:15px;margin-bottom:100px}.letter-heading-icon{font-size:39px;color:var(--gold);text-shadow:0 0 20px #f5d695;margin-bottom:12px}
+.letter-box{max-width:570px;margin:0 auto;text-align:left;padding:30px;background:#f8efdfef;color:#264035;border:1px solid #d5c196;box-shadow:0 18px 45px #0005;position:relative}
+.letter-box:before{content:"";position:absolute;inset:7px;border:1px solid #d3c19b;pointer-events:none}
+.letter-box label{display:block;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#806d4c;margin:0 0 7px}
+.letter-box input,.letter-box textarea{width:100%;font:14px "DM Sans",sans-serif;color:#294237;background:#fffdf7;border:1px solid #d9cba9;padding:12px;margin-bottom:18px;outline:none;border-radius:0;position:relative}
+.letter-box input:focus,.letter-box textarea:focus{border-color:#a8874e;box-shadow:0 0 0 2px #c5a66b22}
+.letter-box textarea{min-height:145px;resize:vertical;line-height:1.6}
+.letter-actions{display:flex;gap:10px;flex-wrap:wrap}.send-button{border-radius:2px}.letter-actions .glass-button{color:#345044;background:transparent;border-color:#a99b7b}
+.send-status{font-size:10px;line-height:1.6;color:#756744;margin:13px 0 0}.mail-fallback{display:inline-block;margin-top:10px;font-size:10px;color:#806d4c;text-decoration:underline}
+footer{position:relative;z-index:4;text-align:center;padding:23px 10px 30px;color:#f2dfbd;font-size:8px;letter-spacing:2px;text-shadow:0 2px 8px #071629}footer span{color:#ff9b8d}
+.toast{position:fixed;z-index:20;bottom:25px;left:50%;transform:translate(-50%,18px);background:#f7eddb;color:#214033;padding:13px 20px;border-radius:3px;font-size:12px;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 8px 25px #0004;max-width:90vw;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:650px){
+ .topbar{padding:12px 4%;align-items:flex-start;gap:10px}.brand{font-size:16px}.brand span{font-size:13px}.topbar-right{align-items:flex-end;flex-direction:column-reverse;gap:7px}.year{font-size:8px}
+ .hero{padding-top:95px;min-height:calc(100svh - 70px)}h1{letter-spacing:-2px}.intro{font-size:12px}.desktop-break{display:none}
+ .wish-card{padding:25px 22px}.wish{font-size:14px}
+ .santa-video{top:7%;width:100vw;max-height:32vh;opacity:.88}
+ .gift-grid{grid-template-columns:1fr;gap:9px}.gift-card{min-height:105px;padding:14px}.gift-icon{font-size:29px;margin-bottom:4px}
+ .letter-box{padding:25px 18px}.letter-actions{flex-direction:column}.letter-actions button{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+
+/* HIGH-VISIBILITY TAP CRYSTAL SHOWER — V2 */
+.tap-crystals{position:fixed!important;inset:0!important;z-index:9999!important;overflow:hidden!important;pointer-events:none!important}
+.ice-shard{
+  position:absolute!important;display:block!important;left:0;top:0;
+  width:var(--w);height:var(--h);margin:0;padding:0;
+  color:#fff!important;font-family:Georgia,serif!important;
+  font-size:var(--font)!important;line-height:1!important;text-align:center;
+  opacity:0;text-shadow:0 0 4px #fff,0 0 10px #b9ecff,0 0 22px #65caff,0 0 34px #2f9cff;
+  transform:translate3d(var(--start-x),var(--start-y),0) rotate(0deg) scale(.35);
+  animation:iceShardFall var(--fall-time) cubic-bezier(.16,.62,.28,1) forwards!important;
+  will-change:transform,opacity;
+}
+@keyframes iceShardFall{
+  0%{opacity:0;transform:translate3d(var(--start-x),var(--start-y),0) rotate(0deg) scale(.25);filter:blur(1px)}
+  10%{opacity:1;transform:translate3d(calc(var(--start-x) + var(--side)),calc(var(--start-y) + 22px),0) rotate(55deg) scale(1.18);filter:blur(0)}
+  45%{opacity:1;transform:translate3d(calc(var(--start-x) + var(--side)*.65),calc(var(--start-y) + var(--drop)*.48),0) rotate(210deg) scale(.95)}
+  100%{opacity:0;transform:translate3d(calc(var(--start-x) + var(--side)),calc(var(--start-y) + var(--drop)),0) rotate(520deg) scale(.45);filter:blur(1px)}
+}
+
+
+/* DELUXE ATMOSPHERE UPDATE */
+:root{--evergreen:#163832;--cranberry:#8B1E24;--warm-cream:#FAF6F0;--metal-gold:#D4AF37}
+body{color:var(--warm-cream)}
+h1,h2,.wish,.signature,.gift-card strong{font-family:"Playfair Display",Georgia,serif}
+.gold-button{background:linear-gradient(135deg,#e7d08b,#D4AF37);border-color:#e8d38e;color:#163832}
+.glass-button,.music-pill{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.wish-card,.letter-box{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.gift-card{background:linear-gradient(145deg,rgba(22,56,50,.84),rgba(12,31,35,.78));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+/* Soft fairy-light cable and bulbs along the navigation edge. */
+.fairy-string{position:absolute;z-index:6;top:69px;left:0;width:100%;height:18px;pointer-events:none;
+ background:radial-gradient(ellipse at 50% 0%,transparent 0 70%,#d9bd7c99 71% 72%,transparent 73%) center top/100% 14px no-repeat}
+.fairy-string:before{content:"";position:absolute;left:3%;right:3%;top:5px;height:1px;background:linear-gradient(90deg,transparent,#d8c18caa 8%,#d8c18caa 92%,transparent)}
+.fairy-string:after{content:"";position:absolute;left:5%;right:5%;top:3px;height:13px;
+ background:radial-gradient(circle,#ffe7a1 0 2px,transparent 3px) 0 0/8.33% 13px repeat-x;
+ filter:drop-shadow(0 0 4px #ffdc83);animation:fairyTwinkle 2.4s ease-in-out infinite alternate}
+@keyframes fairyTwinkle{0%{opacity:.48;filter:drop-shadow(0 0 2px #ffdc83)}100%{opacity:1;filter:drop-shadow(0 0 8px #ffdc83)}}
+/* Compact gold countdown ornaments. */
+.countdown-wrap{width:min(430px,94%);margin:25px auto 20px;padding:13px 16px 12px;border:1px solid #D4AF3788;
+ background:linear-gradient(135deg,#102d2dcc,#10242ac9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+ box-shadow:0 8px 28px #0003}
+.countdown-label{font-size:8px;letter-spacing:2.5px;color:#e9d69f;margin-bottom:10px}
+.countdown{display:flex;justify-content:center;align-items:center;gap:12px}
+.countdown>div{display:flex;flex-direction:column;min-width:48px;gap:3px}
+.countdown strong{font:600 25px/1 "Playfair Display",serif;color:#f5df9c;text-shadow:0 0 12px #eacb7955;font-variant-numeric:tabular-nums}
+.countdown span{font-size:7px;letter-spacing:1.3px;color:#f7eee0}
+.countdown>b{font:20px "Playfair Display",serif;color:#D4AF37;align-self:flex-start;margin-top:1px}
+.music-pill{border-color:#D4AF37aa;background:rgba(22,56,50,.72);color:#FAF6F0}
+.music-pill[aria-pressed="true"]{background:#D4AF37;color:#163832}
+.gold-button,.glass-button,.gift-card{position:relative;overflow:hidden}
+.gold-button:after,.glass-button:after,.gift-card:after{content:"";position:absolute;top:-120%;left:-45%;width:28%;height:340%;transform:rotate(25deg);
+ background:linear-gradient(90deg,transparent,#ffffff55,transparent);transition:left .65s ease}
+.gold-button:hover:after,.glass-button:hover:after,.gift-card:hover:after{left:130%}
+.gift-card:hover{transform:translateY(-5px) rotate(-.6deg);box-shadow:0 12px 30px #0005,0 0 18px #D4AF3733}
+@media(max-width:650px){
+ .fairy-string{top:76px}
+ .countdown{gap:7px}.countdown>div{min-width:42px}.countdown strong{font-size:22px}
+}
+
+
+/* Cozy evergreen / cranberry / cream / antique-gold design refinement */
+:root{--cream:#FAF6F0;--gold:#D4AF37;--evergreen:#163832;--cranberry:#8B1E24}
+body{color:#FAF6F0}
+.photo-shade{background:linear-gradient(180deg,rgba(10,27,24,.36),rgba(12,34,29,.42) 38%,rgba(8,25,22,.82) 100%),linear-gradient(90deg,rgba(8,28,24,.24),transparent 48%,rgba(8,28,24,.22))}
+.topbar{background:linear-gradient(180deg,rgba(22,56,50,.84),rgba(22,56,50,.2));border-bottom-color:#d4af3740}
+.brand{color:#D4AF37}
+.music-pill{border-color:#D4AF37aa;background:rgba(22,56,50,.8)}
+.music-pill:hover{background:#D4AF37;color:#163832}
+.gold-button{border-color:#D4AF37;background:linear-gradient(135deg,#e6cc79,#D4AF37);color:#163832}
+.gold-button:hover{background:#f0dc9b}
+.glass-button{background:rgba(22,56,50,.66);border-color:#FAF6F088}
+.wish-card{background:rgba(250,246,240,.91);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.gift-card{background:rgba(22,56,50,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-color:#D4AF3780}
+.gift-card:hover{border-color:#D4AF37;box-shadow:0 12px 30px #0005,0 0 20px #D4AF3730}
+.gift-card:hover .gift-icon{animation:giftWiggle .55s ease}
+@keyframes giftWiggle{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-9deg) scale(1.12)}70%{transform:rotate(8deg) scale(1.12)}}
+.gift-reveal{background:rgba(22,56,50,.72);backdrop-filter:blur(8px)}
+.letter-box{background:rgba(250,246,240,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.section-heading h2 em,h1 em{color:#D4AF37}
+.eyebrow,.eyebrow-small{color:#e4cc7a}
+footer span{color:#8B1E24}
+.nav-lights{position:absolute;left:5%;right:5%;top:7px;height:13px;display:flex;justify-content:space-around;pointer-events:none}
+.nav-lights:before{content:"";position:absolute;left:0;right:0;top:3px;height:1px;background:#d8c18b77}
+.nav-lights i{position:relative;z-index:1;width:7px;height:9px;border-radius:50% 50% 45% 45%;background:#f7d88a;box-shadow:0 0 7px 2px #f7d88a99;animation:fairyTwinkle 1.8s ease-in-out infinite alternate}
+.nav-lights i:nth-child(3n){background:#d77a75;box-shadow:0 0 8px 2px #d77a7599;animation-delay:-.8s}
+.nav-lights i:nth-child(3n + 1){background:#9bc6a1;box-shadow:0 0 8px 2px #9bc6a199;animation-delay:-1.2s}
+.nav-lights i:nth-child(2n){animation-delay:-.4s}
+@keyframes fairyTwinkle{from{opacity:.42;filter:brightness(.8);transform:scale(.85)}to{opacity:1;filter:brightness(1.3);transform:scale(1.12)}}
+.countdown{width:min(410px,92%);margin:22px auto 23px;padding:13px 18px 15px;border:1px solid #D4AF37a8;background:rgba(22,56,50,.65);backdrop-filter:blur(8px);box-shadow:0 8px 24px #0002}
+.countdown-label{font-size:8px;letter-spacing:2.5px;color:#e6d18b;margin-bottom:10px}
+.countdown-units{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.count-unit{border-right:1px solid #D4AF374d;display:flex;flex-direction:column;gap:3px}
+.count-unit:last-child{border:0}
+.count-unit strong{font:600 25px "Playfair Display",serif;color:#FAF6F0;font-variant-numeric:tabular-nums}
+.count-unit span{font-size:7px;letter-spacing:1.3px;color:#e6d18b}
+.tap-note{color:#FAF6F0}
+@media(max-width:650px){.nav-lights{left:3%;right:3%}.countdown{margin:18px auto}.count-unit strong{font-size:21px}}
+
+
+/* Full-screen Christmas entrance gateway */
+body.gateway-open{overflow:hidden}
+.christmas-gateway{
+  position:fixed;inset:0;z-index:10000;display:grid;place-items:center;
+  padding:24px;background:
+    radial-gradient(ellipse at 50% 42%,rgba(27,65,53,.35),rgba(4,17,19,.78) 70%),
+    linear-gradient(145deg,rgba(8,28,26,.88),rgba(10,23,35,.94));
+  backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
+  opacity:1;visibility:visible;transition:opacity 1s ease,visibility 1s ease;
+}
+.christmas-gateway::before,.christmas-gateway::after{
+  content:"";position:absolute;inset:15px;border:1px solid #D4AF3755;pointer-events:none
+}
+.christmas-gateway::after{inset:22px;border-color:#FAF6F01c}
+.christmas-gateway.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.gateway-card{
+  position:relative;width:min(520px,100%);padding:50px 28px 42px;text-align:center;
+  border:1px solid #D4AF3788;background:linear-gradient(145deg,rgba(22,56,50,.83),rgba(9,28,31,.84));
+  box-shadow:0 24px 90px #0008,0 0 55px #D4AF3717;backdrop-filter:blur(12px);
+}
+.gateway-card::before{content:"";position:absolute;inset:8px;border:1px solid #D4AF373d;pointer-events:none}
+.gateway-ornament{font-size:27px;color:#e7ce80;text-shadow:0 0 18px #e7ce80aa;margin-bottom:17px;animation:gatewayGlow 2.2s ease-in-out infinite alternate}
+.gateway-kicker{font-size:9px;letter-spacing:3px;color:#e5d08e;margin:0 0 17px}
+.gateway-card h2{font:600 clamp(39px,8vw,60px)/1.04 "Playfair Display",serif;color:#FAF6F0;margin:0 0 18px}
+.gateway-card h2 em{color:#D4AF37;font-weight:500}
+.gateway-copy{font:14px/1.8 "DM Sans",sans-serif;color:#f4ecdc;margin:0 0 28px}
+.gateway-enter{
+  position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:15px;
+  min-width:230px;padding:16px 22px;border:1px solid #f1dc9a;
+  background:linear-gradient(135deg,#f0d991,#c39a3e);color:#173a32;
+  font:700 10px "DM Sans",sans-serif;letter-spacing:2px;cursor:pointer;
+  box-shadow:0 8px 30px #d4af3730;transition:transform .25s,box-shadow .25s,filter .25s;
+}
+.gateway-enter:hover{transform:translateY(-3px) scale(1.025);box-shadow:0 12px 36px #d4af3760;filter:brightness(1.08)}
+.gateway-enter:active{transform:scale(.98)}
+.gateway-enter span{font-size:14px}
+.gateway-footnote{font-size:9px;letter-spacing:.8px;color:#e8d9b6;margin:19px 0 0}
+.gateway-bottom{position:absolute;bottom:30px;font-size:8px;letter-spacing:3px;color:#e5d08e}
+.gateway-bottom span{color:#b94d4b;margin-left:5px}
+.gateway-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;color:#fff;font-size:19px;letter-spacing:3vw;opacity:.38;text-shadow:0 0 12px #bde9ff;animation:gatewaySnowDrift 13s linear infinite}
+@keyframes gatewayGlow{from{opacity:.65;transform:scale(.9)}to{opacity:1;transform:scale(1.08)}}
+@keyframes gatewaySnowDrift{from{transform:translateY(-5%)}to{transform:translateY(105%)}}
+@media(max-width:520px){.gateway-card{padding:43px 18px 36px}.gateway-copy{font-size:12px}.gateway-bottom{bottom:24px}}
+
+
+/* Music player, gift-catching mini game and greeting-card templates */
+.music-section,.game-section,.templates-section{width:min(980px,92%);margin:72px auto 0;text-align:center}
+.music-player,.game-panel{max-width:680px;margin:22px auto 0;padding:24px;border:1px solid #D4AF3780;background:rgba(22,56,50,.78);backdrop-filter:blur(9px);box-shadow:0 16px 40px #0003}
+.music-now{font:600 22px "Playfair Display",serif;color:#FAF6F0;margin-bottom:16px}
+.music-controls{display:flex;justify-content:center;align-items:center;gap:12px}
+.track-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:20px}
+.track-list button{padding:12px 10px;border:1px solid #d4af3755;background:#FAF6F012;color:#FAF6F0;font:12px "DM Sans",sans-serif;cursor:pointer}
+.track-list button.active,.track-list button:hover{background:#D4AF37;color:#163832;border-color:#D4AF37}
+.game-stats{display:flex;justify-content:space-around;gap:10px;flex-wrap:wrap;color:#FAF6F0;font-size:12px;margin-bottom:14px}
+.game-field{height:300px;position:relative;overflow:hidden;border:1px solid #D4AF3766;background:linear-gradient(#102d38aa,#163832aa),radial-gradient(ellipse at top,#426b75,#102b2d);margin-bottom:17px}
+.game-instructions{position:absolute;inset:0;display:grid;place-items:center;color:#FAF6F0;font:17px "Playfair Display",serif;padding:20px;pointer-events:none;text-shadow:0 2px 8px #000}
+.falling-gift{position:absolute;top:-45px;border:0;background:transparent;font-size:32px;cursor:pointer;filter:drop-shadow(0 3px 5px #0008);animation:giftFall linear forwards;z-index:2}
+@keyframes giftFall{to{transform:translateY(360px) rotate(25deg)}}
+.template-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px auto 0}
+.template-card{display:flex;flex-direction:column;gap:7px;padding:12px;text-align:left;border:1px solid #D4AF3777;background:rgba(22,56,50,.78);color:#FAF6F0;cursor:pointer;backdrop-filter:blur(8px);transition:transform .25s,box-shadow .25s}
+.template-card:hover{transform:translateY(-5px) rotate(-.5deg);box-shadow:0 12px 28px #0005,0 0 18px #D4AF3733}
+.template-art{height:145px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;font-size:44px;border:1px solid #ffffff55}
+.template-art small{font:700 10px "DM Sans",sans-serif;letter-spacing:3px;color:#fff}
+.template-art.red{background:linear-gradient(145deg,#8B1E24,#4d1219)}
+.template-art.green{background:linear-gradient(145deg,#285b4b,#102d27)}
+.template-art.gold{background:linear-gradient(145deg,#b88c34,#6b4d18)}
+.template-card strong{font:600 16px "Playfair Display",serif}
+.template-card>small{color:#e4d9c5;font-size:11px}
+.template-use{color:#e7ce80;font-size:10px;letter-spacing:.5px;margin-top:4px}
+@media(max-width:650px){.track-list{grid-template-columns:1fr}.template-grid{grid-template-columns:1fr}.template-art{height:120px}.music-section,.game-section,.templates-section{margin-top:52px}.game-field{height:260px}}
+
+/* GAME VISIBILITY FIX: larger, high-contrast gifts that remain easy to tap on phones. */
+.game-field{isolation:isolate;touch-action:pan-y}
+.game-instructions{z-index:1}
+.game-field.is-playing .game-instructions{opacity:0;transition:opacity .2s}
+.falling-gift{z-index:5!important;top:4px!important;width:54px;height:54px;padding:0;border:1px solid #f4d98a!important;border-radius:14px!important;background:rgba(7,28,35,.92)!important;font-size:35px!important;line-height:1;display:grid;place-items:center;box-shadow:0 4px 14px #0008,0 0 12px #f4d98a55;animation-name:giftFallFixed!important;animation-duration:var(--fall-duration,5s)!important;animation-timing-function:linear!important;animation-fill-mode:forwards!important;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@keyframes giftFallFixed{from{transform:translateY(0) rotate(-8deg)}to{transform:translateY(330px) rotate(22deg)}}
+@media(max-width:650px){.falling-gift{width:58px;height:58px;font-size:38px!important}}
