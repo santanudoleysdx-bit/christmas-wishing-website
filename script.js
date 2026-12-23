@@ -179,7 +179,8 @@ const playlist = [
   {name:'Jingle Bells',src:'jingle-bells.mp3',audio:music},
   {name:'Snowman – Sia',src:'snowman.mp3'},
   {name:'Caramelldansen Christmas Remix',src:'caramelldansen.mp3'},
-  {name:'Last Christmas – Wham!',src:'last-christmas.mp3'}
+  {name:'Last Christmas – Wham!',src:'last-christmas.mp3'},
+  {name:'All I Want for Christmas Is You – Mariah Carey',src:'all-i-want-for-christmas-is-you.mp3'}
 ];
 const playlistAudio=document.getElementById('playlistAudio');
 let trackIndex=0;
